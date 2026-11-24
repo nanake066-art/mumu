@@ -1,0 +1,63 @@
+:root {
+  --bg-color: #f8f4fc; /* Нежный лавандовый фон */
+  --primary-color: #b39ddb; /* Пастельный фиолетовый */
+  --primary-hover: #9575cd;
+  --text-dark: #4a4a4a;
+  --text-light: #7a7a7a;
+  --white: #ffffff;
+  --border-radius: 16px;
+  --shadow: 0 4px 12px rgba(179, 157, 219, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+input, select {
+  padding: 10px;
+  border: 1px solid var(--primary-color);
+  border-radius: 8px;
+  outline: none;
+  background-color: var(--white);
+}
+
+/* Карточки */
+.card {
+  background: var(--white);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
