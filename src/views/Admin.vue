@@ -7,19 +7,23 @@
       <p style="color: var(--text-light); margin-bottom: 20px;">Доступ только для администраторов аптеки</p>
       
       <div style="display: flex; flex-direction: column; gap: 15px; max-width: 300px; margin: 0 auto;">
+        <!-- Привязка v-model к переменным login и password -->
         <input v-model="login" type="text" placeholder="Логин" />
         <input v-model="password" type="password" placeholder="Пароль" />
+        
+        <!-- Кнопка вызывает функцию handleLogin -->
         <button @click="handleLogin" style="padding: 12px; font-size: 16px;">Войти</button>
+        
         <p v-if="error" style="color: #d32f2f; font-size: 14px;">Неверный логин или пароль</p>
         <p style="font-size: 12px; color: #999; margin-top: 10px;">Логин: admin | Пароль: 1234</p>
       </div>
     </div>
 
-    <!-- ПАНЕЛЬ АДМИНИСТРАТОРА -->
+    <!-- ПАНЕЛЬ АДМИНИСТРАТОРА (если вошли) -->
     <div v-else>
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
         <h2>Панель управления</h2>
-        <button @click="store.logout" style="background: #ffcdd2; color: #d32f2f;">Выйти</button>
+        <button @click="store.logoutAdmin" style="background: #ffcdd2; color: #d32f2f;">Выйти</button>
       </div>
 
       <h3 style="margin-bottom: 15px;">{{ editingId ? 'Редактировать товар' : 'Добавить новый товар' }}</h3>
@@ -80,19 +84,23 @@ import { useStore } from '../store'
 
 const store = useStore()
 
-// --- Логин ---
+// Переменные для формы входа
 const login = ref('')
 const password = ref('')
 const error = ref(false)
 
+// Функция входа (проверяет данные через store)
 const handleLogin = () => {
-  const success = store.login(login.value, password.value)
-  if (!success) error.value = true
-  else error.value = false
+  const success = store.loginAdmin(login.value, password.value)
+  if (!success) {
+    error.value = true // Показываем ошибку, если неверно
+  } else {
+    error.value = false // Скрываем ошибку при успехе
+  }
 }
 
-// --- Форма товара (общая для добавления и редактирования) ---
-const editingId = ref(null) // Если null - добавляем, если есть ID - редактируем
+// Логика добавления/редактирования товаров
+const editingId = ref(null) 
 
 const form = reactive({
   name: '',
@@ -118,7 +126,7 @@ const startEdit = (product) => {
   form.category = product.category
   form.image = product.image
   form.description = product.description
-  window.scrollTo({ top: 0, behavior: 'smooth' }) // Прокрутка вверх к форме
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 const cancelEdit = () => {
@@ -132,7 +140,6 @@ const saveProduct = () => {
   }
 
   if (editingId.value) {
-    // Обновляем существующий
     store.updateProduct({
       id: editingId.value,
       name: form.name,
@@ -142,7 +149,6 @@ const saveProduct = () => {
       description: form.description
     })
   } else {
-    // Добавляем новый
     store.addProduct({
       name: form.name,
       price: Number(form.price),

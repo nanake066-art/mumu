@@ -41,6 +41,6 @@ const pharmacies = ref([
 <style scoped>
 .nearby {
   border: 2px solid var(--primary-color);
-  background: #fbfaff;
+  background: #ffffff;
 }
 </style>

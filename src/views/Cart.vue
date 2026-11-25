@@ -35,7 +35,14 @@
                 <span style="font-weight: bold; min-width: 20px; text-align: center;">{{ item.quantity }}</span>
                 <button @click="store.addToCart(item)" style="width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center; background: var(--primary-color); color: white; border-radius: 6px; font-size: 16px; cursor: pointer;">+</button>
               </div>
-              
+
+                           <!-- ПЛАШКА АКЦИИ ДЛЯ ЭТОГО ТОВАРА -->
+              <div v-if="item.quantity === 3" style="margin-top: 8px; display: inline-block; background: #e6e6fa; color: var(--primary-hover); padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: bold;">
+                🎁 Подарок: 1 шт. бесплатно!
+              </div>
+              <div v-else-if="item.quantity > 3" style="margin-top: 8px; display: inline-block; background: #f0f0f0; color: #777; padding: 4px 8px; border-radius: 6px; font-size: 12px;">
+                Для акции нужно ровно 3 шт.
+              </div>
             </div>
           </div>
           <div style="text-align: right;">
@@ -68,11 +75,10 @@
 
         <!-- ИТОГОВАЯ СУММА -->
         <div style="margin-top: 30px; text-align: right;">
-          <p style="color: var(--text-light); font-size: 14px; margin-bottom: 5px;">* Скидка 2+1 применена</p>
           
           <!-- Показываем, сколько начислим -->
           <p v-if="store.currentUser" style="color: var(--primary-hover); font-size: 14px; font-weight: bold; margin-bottom: 10px;">
-              За этот заказ вы получите +{{ pointsToEarn }} бонусов!
+            За этот заказ вы получите +{{ pointsToEarn }} бонусов!
           </p>
 
           <h3 style="font-size: 24px; margin-bottom: 20px;">
@@ -80,14 +86,11 @@
             <span v-if="discount > 0" style="text-decoration: line-through; color: #aaa; font-size: 18px; margin-right: 10px;">{{ store.cartTotal }} ₽</span>
             <span style="color: var(--primary-hover);">{{ finalTotal }} ₽</span>
           </h3>
-<button 
-  @click="handleCheckout" 
-  :disabled="!store.currentUser" 
-  style="padding: 15px 40px; font-size: 18px; opacity: 0.5; cursor: pointer;"
-  :style="{ opacity: store.currentUser ? 1 : 0.5 }"
->
-  Оформить заказ
-</button>
+          <button @click="handleCheckout" :disabled="!store.currentUser" style="padding: 15px 40px; font-size: 18px; opacity: 0.5; cursor: pointer;"
+            :style="{ opacity: store.currentUser ? 1 : 0.5 }"
+          >
+            Оформить заказ
+          </button>
           <p v-if="!store.currentUser" style="font-size: 12px; color: red; margin-top: 10px;">*Для оформления заказа нужно войти в профиль</p>
         </div>
       </div>
@@ -109,12 +112,10 @@ const discount = ref(0)
 const isSuccess = ref(false)
 const earnedPoints = ref(0)
 
-// Итоговая сумма с учетом скидки
 const finalTotal = computed(() => {
   return Math.max(0, store.cartTotal - discount.value)
 })
 
-// Сколько бонусов начислится за этот заказ (5% от итоговой суммы)
 const pointsToEarn = computed(() => {
   return Math.floor(finalTotal.value * 0.05)
 })

@@ -48,10 +48,10 @@ const store = useStore()
   width: 100%;
   height: 100%;
   object-fit: contain; /* Картинка не обрежется, а впишется */
-  background-color: white;
+  background-color: rgb(255, 255, 255);
 }
 .no-image {
-  color: #aaa;
+  color: #ffffff;
   font-size: 14px;
 }
 h3 { font-size: 18px; margin-bottom: 5px; }
