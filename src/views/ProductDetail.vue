@@ -1,7 +1,7 @@
 <template>
   <div v-if="product" class="card" style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;">
     <!-- Блок с фото -->
-    <div style="width: 300px; height: 300px; background: #f0f0f0; border-radius: 16px; overflow: hidden;">
+    <div style="width: 300px; height: 300px; background: #ffffff; border-radius: 16px; overflow: hidden;">
       <img v-if="product.image" :src="product.image" :alt="product.name" style="width: 100%; height: 100%; object-fit: contain;" />
       <div v-else style="display: flex; align-items: center; justify-content: center; height: 100%; color: #aaa;">Нет фото</div>
     </div>

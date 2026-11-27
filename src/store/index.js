@@ -5,15 +5,78 @@ export const useStore = defineStore('main', () => {
   // 1. ТОВАРЫ
   const savedProducts = localStorage.getItem('pharmacy_products')
   const products = ref(savedProducts ? JSON.parse(savedProducts) : [
-    { id: 1, name: 'Витамин C 500мг', price: 450, category: 'Витамины', image: 'https://media.uteka.ru/media/768/3/18/318b6b130579ff004595ada129df09af.jpg', description: 'Аскорбиновая кислота. Поддержка иммунитета.' },
-    { id: 2, name: 'Парацетамол', price: 120, category: 'Лекарства', image: 'https://avatars.mds.yandex.net/get-mpic/16418886/2a00000197c5b48a1c33279bbdb6bef585d1/orig', description: 'Жаропонижающее и обезболивающее.' },
-    { id: 3, name: 'Маска медицинская', price: 200, category: 'Средства защиты', image: 'https://avatars.mds.yandex.net/get-mpic/5177644/img_id911291060936529486.jpeg/orig', description: 'Трехслойная защитная маска.' },
-    { id: 4, name: 'Набор пластырей', price: 150, category: 'Средства защиты', image: 'https://sc.api.megapteka.ru/items/1b/3b/da196bcb47ce39c0c42b08e8a385fdccdef3e301f5879bf2a4d65ca8743170a4-cmpr.jpg', description: 'Бактерицидные пластыри разных размеров.' },
-    { id: 5, name: 'Спрей для носа', price: 380, category: 'Лекарства', image: 'https://xn----7sbatzcnpe0ae.xn--p1ai/sites/default/files/2025-11/%D1%80%D0%B8%D0%BD%20140.png', description: 'Сосудосуживающий спрей от заложенности носа.' },
-    { id: 6, name: 'Поливитамины', price: 890, category: 'Витамины', image: 'https://media.uteka.ru/media/big/e/fb/efb79ebb3d4f1cdd7fd780a3dc2f554f.jpg', description: 'Комплекс витаминов для поддержки иммунитета.' },
-    { id: 7, name: 'Антисептик для рук', price: 250, category: 'Средства защиты', image: 'https://www.letu.ru/common/img/pim/2025/01/TL_1f82bb9a-d120-4668-8680-13ced93b3558.jpg', description: 'Гель-антисептик с увлажняющими компонентами.' },
-    { id: 8, name: 'Ромашка аптечная', price: 110, category: 'Травы', image: 'https://aptstore.ru/upload/iblock/8e1/romashka-aptechnaya-tsvetki-pach-50g_detail_10815.jpg', description: 'Успокаивающий травяной чай.' },
-    { id: 9, name: 'Пантенол крем', price: 320, category: 'Лекарства', image: 'https://media.uteka.ru/media/1024/a/2f/a2fe9baa2fa10f225cbda2c8e7352e3a.jpg', description: 'Заживляющий крем для поврежденной кожи.' },
+    { 
+      id: 1, 
+      name: 'Витамин C 500мг', 
+      price: 450, 
+      category: 'Витамины', 
+      image: 'https://media.uteka.ru/media/768/3/18/318b6b130579ff004595ada129df09af.jpg', 
+      description: 'Аскорбиновая кислота 500 мг. Мощный антиоксидант, который укрепляет иммунитет, ускоряет заживление тканей и участвует в синтезе коллагена. В упаковке 30 таблеток.' 
+    },
+    { 
+      id: 2, 
+      name: 'Парацетамол', 
+      price: 120, 
+      category: 'Лекарства', 
+      image: 'https://avatars.mds.yandex.net/get-mpic/16418886/2a00000197c5b48a1c33279bbdb6bef585d1/orig', 
+      description: 'Жаропонижающее и обезболивающее средство. Эффективно снимает головную и зубную боль, помогает при симптомах простуды и гриппа. В упаковке 20 таблеток по 500 мг.' 
+    },
+    { 
+      id: 3, 
+      name: 'Маска медицинская', 
+      price: 200, 
+      category: 'Средства защиты', 
+      image: 'https://avatars.mds.yandex.net/get-mpic/5177644/img_id911291060936529486.jpeg/orig', 
+      description: 'Трехслойные защитные маски с гипоаллергенным фильтром. Обеспечивают надежную защиту дыхательных путей от пыли, бактерий и вирусов. Упаковка 50 штук.' 
+    },
+    { 
+      id: 4, 
+      name: 'Набор пластырей', 
+      price: 150, 
+      category: 'Средства защиты', 
+      image: 'https://sc.api.megapteka.ru/items/1b/3b/da196bcb47ce39c0c42b08e8a385fdccdef3e301f5879bf2a4d65ca8743170a4-cmpr.jpg', 
+      description: 'Бактерицидные пластыри разных размеров для быстрого заживления мелких порезов, ссадин и мозолей. Дышащий гипоаллергенный материал. 20 штук в наборе.' 
+    },
+    { 
+      id: 5, 
+      name: 'Спрей для носа', 
+      price: 380, 
+      category: 'Лекарства', 
+      image: 'https://xn----7sbatzcnpe0ae.xn--p1ai/sites/default/files/2025-11/%D1%80%D0%B8%D0%BD%20140.png', 
+      description: 'Сосудосуживающий спрей с морской водой. Быстро устраняет заложенность носа, облегчает дыхание при насморке и увлажняет слизистую. Действует до 12 часов.' 
+    },
+    { 
+      id: 6, 
+      name: 'Поливитамины', 
+      price: 890, 
+      category: 'Витамины', 
+      image: 'https://media.uteka.ru/media/big/e/fb/efb79ebb3d4f1cdd7fd780a3dc2f554f.jpg', 
+      description: 'Сбалансированный комплекс из 12 витаминов и 8 минералов. Создан для поддержки иммунитета, улучшения тонуса и повышения работоспособности в сезон простуд. 60 капсул.' 
+    },
+    { 
+      id: 7, 
+      name: 'Антисептик для рук', 
+      price: 250, 
+      category: 'Средства защиты', 
+      image: 'https://www.letu.ru/common/img/pim/2025/01/TL_1f82bb9a-d120-4668-8680-13ced93b3558.jpg', 
+      description: 'Гель-антисептик с 70% спиртом и экстрактом алоэ. Уничтожает 99.9% бактерий и вирусов, при этом увлажняет и защищает кожу рук от пересыхания. Объем 100 мл.' 
+    },
+    { 
+      id: 8, 
+      name: 'Ромашка аптечная', 
+      price: 110, 
+      category: 'Травы', 
+      image: 'https://aptstore.ru/upload/iblock/8e1/romashka-aptechnaya-tsvetki-pach-50g_detail_10815.jpg', 
+      description: 'Натуральный травяной чай из цветков ромашки. Обладает успокаивающим, противовоспалительным и мягким желчегонным действием. Помогает при бессоннице и проблемах с ЖКТ. 20 пакетиков.' 
+    },
+    { 
+      id: 9, 
+      name: 'Пантенол крем', 
+      price: 320, 
+      category: 'Лекарства', 
+      image: 'https://media.uteka.ru/media/1024/a/2f/a2fe9baa2fa10f225cbda2c8e7352e3a.jpg', 
+      description: 'Заживляющий крем с декспантенолом 5%. Ускоряет регенерацию кожи при ожогах, обморожениях, ссадинах и раздражениях. Подходит для чувствительной кожи и детей. 50 г.' 
+    },
   ])
 
   watch(products, (newProducts) => {
