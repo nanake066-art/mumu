@@ -2,7 +2,6 @@
   <div>
     <header class="header">
       <div class="container header-content">
-        <!-- Новый логотип без смайлика -->
         <h1 class="logo">LAVENDER PHARMA</h1>
         
         <nav>
@@ -34,7 +33,6 @@ const store = useStore()
 </script>
 
 <style scoped>
-/* Применяем шрифты */
 :global(body) {
   font-family: 'Inter', sans-serif;
 }

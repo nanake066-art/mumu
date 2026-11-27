@@ -1,7 +1,7 @@
 <template>
-  <div class="card product-card">
+ 
+  <article class="card product-card">
     <div class="image-container">
-      <!-- Если картинка есть, показываем её. Если нет — серый фон-заглушка -->
       <img v-if="product.image" :src="product.image" :alt="product.name" class="product-image" />
       <div v-else class="no-image">Нет фото</div>
     </div>
@@ -14,7 +14,7 @@
       <router-link :to="'/product/' + product.id" class="btn-outline">Детали</router-link>
       <button @click="store.addToCart(product)" class="btn-primary">В корзину</button>
     </div>
-  </div>
+  </article> 
 </template>
 
 <script setup>
@@ -31,12 +31,12 @@ const store = useStore()
 .product-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* Чтобы кнопки были всегда внизу */
+  justify-content: space-between; 
 }
 .image-container {
   width: 100%;
   height: 180px;
-  background-color: #f0f0f0;
+  background-color: #ffffff; 
   border-radius: 12px;
   overflow: hidden;
   margin-bottom: 15px;
@@ -47,11 +47,11 @@ const store = useStore()
 .product-image {
   width: 100%;
   height: 100%;
-  object-fit: contain; /* Картинка не обрежется, а впишется */
+  object-fit: contain; 
   background-color: rgb(255, 255, 255);
 }
 .no-image {
-  color: #ffffff;
+  color: #aaa;
   font-size: 14px;
 }
 h3 { font-size: 18px; margin-bottom: 5px; }
